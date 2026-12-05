@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+/* Dark mode is switched by the data-theme attribute on <html>. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Earth-tone palette:
+ *   brick #A26360  rose #D4A29C  peach #E8B298
+ *   butter #EDCC8B  mint #BDD1C5  sage #9BAAA2
+ * Every text/background pair below meets WCAG AA contrast (4.5:1+).
+ */
+:root {
+  --background: #faf4ee;
+  --surface: #fffcf9;
+  --surface-2: #f4e9e0;
+  --border: #e8d8cc;
+  --foreground: #2f2321;
+  --muted: #75605b;
+
+  --accent: #8a4c49; /* text, links, highlights */
+  --accent-fill: #a26360; /* filled buttons */
+  --accent-fill-hover: #8e5350;
+  --on-accent: #ffffff; /* text on filled accent */
+  --accent-soft: rgb(162 99 96 / 0.12);
+
+  --rose-soft: rgb(212 162 156 / 0.32);
+  --peach-soft: rgb(232 178 152 / 0.3);
+  --sun-soft: rgb(237 204 139 / 0.42);
+  --sage-soft: rgb(155 170 162 / 0.26);
+
+  --danger: #b3362f;
+  --success: #3f7a5a;
+  --warning: #8f6414;
+
+  --shadow: 0 1px 2px rgb(74 45 40 / 0.05), 0 8px 24px -12px rgb(74 45 40 / 0.18);
+}
+
+:root[data-theme="dark"] {
+  --background: #1b1513;
+  --surface: #251d1a;
+  --surface-2: #2f2522;
+  --border: #41332e;
+  --foreground: #f4e7de;
+  --muted: #b9a69c;
+
+  --accent: #e8b298;
+  --accent-fill: #d4a29c;
+  --accent-fill-hover: #e8b298;
+  --on-accent: #2a1b19;
+  --accent-soft: rgb(232 178 152 / 0.14);
+
+  --rose-soft: rgb(212 162 156 / 0.2);
+  --peach-soft: rgb(232 178 152 / 0.16);
+  --sun-soft: rgb(237 204 139 / 0.16);
+  --sage-soft: rgb(189 209 197 / 0.14);
+
+  --danger: #f0877f;
+  --success: #8fcdaa;
+  --warning: #edcc8b;
+
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
+  --color-accent-fill-hover: var(--accent-fill-hover);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-rose-soft: var(--rose-soft);
+  --color-peach-soft: var(--peach-soft);
+  --color-sun-soft: var(--sun-soft);
+  --color-sage-soft: var(--sage-soft);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --shadow-card: var(--shadow);
+  --font-sans: var(--font-sans-body);
+  --font-display: var(--font-display-serif);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans-body), system-ui, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Editorial serif headings. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display-serif), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* ---------------------------------------------------------------------------
+ * Motion. Only opacity/transform are animated for smoothness, and everything
+ * is switched off for visitors who prefer reduced motion (see bottom).
+ * ------------------------------------------------------------------------- */
+@layer base {
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      opacity 0.2s ease,
+      transform 0.15s ease;
+  }
+
+  /* Press feedback on every button. */
+  button:not(:disabled):active {
+    transform: scale(0.97);
+  }
+
+  /* Soft glow when a field is selected. */
+  input:focus,
+  select:focus,
+  textarea:focus {
+    box-shadow: 0 0 0 3px var(--accent-soft);
+    outline: none;
+  }
+}
+
+:root {
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --shadow-hover:
+    0 2px 4px rgb(74 45 40 / 0.06), 0 18px 34px -14px rgb(74 45 40 / 0.3);
+}
+
+:root[data-theme="dark"] {
+  --shadow-hover:
+    0 2px 4px rgb(0 0 0 / 0.35), 0 18px 34px -14px rgb(0 0 0 / 0.65);
+}
+
+/* Fade/slide in when scrolled into view (class added by <Reveal>). Content is
+ * only hidden once JavaScript has marked <html class="js">, so nothing is ever
+ * invisible without it. */
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out);
+}
+html.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Page-load entrance for the hero. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.8s var(--ease-out) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Cards: gentle lift on hover. */
+.lift {
+  transition:
+    transform 0.3s var(--ease-out),
+    box-shadow 0.3s ease,
+    border-color 0.25s ease,
+    background-color 0.2s ease;
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  }
+}
+
+/* Small chips (skills, tags). */
+.chip {
+  transition:
+    transform 0.2s var(--ease-out),
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+@media (hover: hover) {
+  .chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+}
+
+/* Underline that draws itself under links. */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  padding-bottom: 2px;
+  transition:
+    background-size 0.3s var(--ease-out),
+    color 0.2s ease;
+}
+.link-underline:hover,
+.link-underline[aria-current="true"] {
+  background-size: 100% 1px;
+}
+
+/* While the theme is being switched, fade every color instead of snapping. */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    fill 0.35s ease,
+    stroke 0.35s ease,
+    box-shadow 0.35s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .rise {
+    animation: none;
+  }
+  .lift,
+  .lift:hover,
+  .chip,
+  .chip:hover {
+    transform: none;
+    transition: none;
+  }
+  button:not(:disabled):active {
+    transform: none;
+  }
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition: none !important;
+  }
+}
+
+::selection {
+  background: var(--peach-soft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
