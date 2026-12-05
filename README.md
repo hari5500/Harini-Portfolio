@@ -2,8 +2,8 @@
 
 A personal portfolio website with a private admin dashboard, so all content (about, experience, projects, resume and more) can be edited from the browser with no code changes.
 
-- **Live site:** not deployed yet
-- **Admin login:** not deployed yet
+- **Live site:** https://harini-portfolio-opal-psi.vercel.app
+- **Admin login:** https://harini-portfolio-opal-psi.vercel.app/admin
 - **Repository:** https://github.com/hari5500/harini-portfolio
 
 ---
