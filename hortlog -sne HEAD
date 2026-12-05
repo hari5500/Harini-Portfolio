@@ -1,0 +1,18 @@
+[33ma65f434[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m README: setup, security, deployment, admin guide and troubleshooting
+[33m4659114[m Projects: up to 5 pictures with per-picture framing; gallery on details page
+[33ma530b9e[m Social links: add any platform (list with add/edit/hide/reorder/delete)
+[33mea5bda2[m Navbar: remove name, center links
+[33m41ea13e[m Hero: name under photo; admin photo cropper (zoom, drag, position)
+[33mcfff60f[m Add profile photo: admin upload on About Me, shown in the hero arch
+[33m59a2bfb[m Add smooth motion: scroll reveals, hover lift, scrollspy, animated menu
+[33mc510831[m Redesign: earth-tone palette, serif headings, light/dark theme with toggle
+[33mb98fdcc[m Phase 4 test pass: add robots.txt, sitemap, social share image and favicon
+[33m5587714[m Phase 4 (stage 5): Certifications and Resume modules
+[33meb74322[m Phase 4 (stage 4): Skills and Projects modules with image upload
+[33m7946b66[m Phase 4 (stage 3): Experience and Education modules with draft/publish
+[33m236cd16[m Phase 4 (stage 2): admin forms + About, Contact and Social Links modules
+[33ma1c4ddd[m Phase 4 (stage 1): admin login, route protection, dashboard shell
+[33mea041cc[m Phase 3: Supabase schema, RLS, storage and database-backed public site
+[33mb2ff6f0[m Phase 2: public portfolio UI (design system, all sections, project pages)
+[33m2ac01a5[m Phase 1: add folder structure, Supabase/zod deps, env template
+[33mfb37e9b[m Initial commit from Create Next App
